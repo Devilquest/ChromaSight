@@ -20,17 +20,18 @@
 - [About the Project](#about-the-project)
 - [Key Features](#key-features)
 - [How it Works](#how-it-works)
+- [Motivation](#motivation)
 - [Getting Started](#getting-started)
 - [Architecture & Technologies](#architecture-and-technologies)
+- [Credits & Contact](#credits-and-contact)
 - [Changelog](#changelog)
 - [License](#license)
-- [Donations](#donations)
 
 ---
 
 ## About the Project
 
-ChromaSight is a client-side web application for color measurement. It captures video frames from device cameras, provides an adjustable reticle, and converts sampled pixels to HEX, RGB, and HSL values with matching color names. The application runs offline in the browser without external libraries or network requests.
+ChromaSight is a client-side web application for color measurement. It captures video frames from device cameras, provides an adjustable reticle, and converts sampled pixels to HEX, RGB, and HSL values with matching color names. The application runs locally in the browser without external JavaScript libraries or backend requests.
 
 ---
 
@@ -43,7 +44,7 @@ ChromaSight is a client-side web application for color measurement. It captures 
 - **White Balance Calibration**: Provides temperature, tint, and exposure controls, lighting presets, and one-tap neutral surface calibration.
 - **Freeze Frame**: Pauses video streaming to inspect pixels on a static frame.
 - **Clipboard Copy**: Copies HEX, RGB, or HSL values to the clipboard.
-- **Saved Swatches**: Stores copied colors in local storage with a history tray.
+- **Recent Captures**: Stores copied colors in `localStorage` with a clearable history tray.
 - **Hardware Controls**: Toggles the device flashlight and switches between available cameras.
 
 ---
@@ -55,6 +56,12 @@ ChromaSight is a client-side web application for color measurement. It captures 
 3. **Select sampling mode**: Select `Point (1px)` for single-pixel readings or `Smooth (5px)` for area averaging.
 4. **Freeze the frame**: Press `Freeze` to pause the camera and inspect colors on the static image.
 5. **Copy color values**: Select HEX, RGB, or HSL to copy the value to the clipboard.
+
+---
+
+## Motivation
+
+Identifying colors on a computer screen is straightforward with desktop eyedroppers, but measuring colors from physical objects typically requires guessing in a color picker or taking a photograph and sampling it later in an image editor. ChromaSight removes those intermediate steps by sampling colors from a live device camera feed in the browser, with optional white balance calibration to compensate for ambient lighting.
 
 ---
 
@@ -125,28 +132,33 @@ ChromaSight is a client-side web application for color measurement. It captures 
 
 ---
 
+## Credits & Contact <a id="credits-and-contact"></a>
+
+### Authors
+- **Devilquest** - *Lead Developer* - [@devilquest](https://github.com/devilquest)
+
+### Related Projects
+- **[Screen Color Picker](https://github.com/Devilquest/Screen-Color-Picker)**: Desktop utility for sampling colors from the computer screen.
+
+---
+
 ## Changelog
 
 ### [1.1.1]
-- **Changed**:
-  - **Toast wording**: Aligns the "palette cleared" toast text with Recent Captures naming.
 - **Fixed**:
   - **Header layout on small screens**: Resolves control collisions and eliminates horizontal scrolling on narrow viewports.
 
 ### [1.1.0]
 - **Added**:
   - **White balance calibration**: Manual temperature, tint, and exposure sliders, lighting condition presets, and one-tap neutral surface calibration.
-  - **Unified settings drawer**: Consolidated drawer containing sampling precision options, calibration controls, and haptic feedback settings.
+  - **Unified settings drawer**: Consolidated drawer containing sampling precision options and calibration controls.
   - **In-app documentation**: Modal dialog detailing viewfinder controls, reticle positioning, and sampling precision modes.
   - **Sampling area frame**: Visual 5×5 pixel bounding box highlighting the active averaging window in Smooth mode.
   - **High-contrast reticle**: Fine hairline center mark with a solid 1px outline in Point mode, plus a dual-contrast outer ring for visibility against any background.
 - **Changed**:
   - **Modular architecture**: Codebase reorganization into dedicated modules for camera stream lifecycle, reticle tracking, color space conversion, and calibration.
-  - **Immediate readout refresh**: Color readout updates immediately when toggling sampling precision, without requiring reticle movement.
+  - **Immediate readout refresh**: Color readout updates on toggle when switching sampling precision, without requiring reticle movement.
   - **Integer pixel coordinate snapping**: Reticle coordinates snap to integer pixels, preventing antialiasing blur on hairline reticle lines.
-- **Fixed**:
-  - **Camera fallback overlay stacking**: Interactive button layer ordering when camera access is denied.
-  - **Camera fallback canvas cleanup**: Removal of the fallback canvas element upon granting camera permission.
 
 ### [1.0.1]
 - **Changed**:
